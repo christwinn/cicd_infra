@@ -12,6 +12,10 @@ variable "node_name" {
   type = string
   default = "node"
 }
+variable "node_domain" {
+  type = string
+  default = ""
+}
 variable "node_count" {
   type = number
   default = 1
@@ -44,7 +48,7 @@ variable "node_cpu" {
   default = "host-passthrough"
 }
 
-variable "node_tz" {
+variable "timezone" {
   default = "UTC"
 }
 

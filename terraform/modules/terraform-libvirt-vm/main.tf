@@ -50,33 +50,22 @@ resource "libvirt_cloudinit_disk" "cloud_init" {
   name  = "${var.node_name}${count.index}-cloudinit"
 
   # User-data: Configure root password, enable SSH, install packages
-  user_data = <<-EOF
-    #cloud-configdsure cvan
-    users:     
-      # - default creates cloud-user?
-      - name: ${var.user_name}
-        groups: [${var.user_groups}]
-        # places a specific rule in the sudoers.d dir so do not need to be in wheel, wheel prompts for passwd
-        sudo: "${var.user_sudo}" 
-        ssh_authorized_keys: 
-          ${var.user_key}
-    
-    # Install and enable SSH server
-    packages:
-      - openssh-server
-
-    # Set timezone
-    timezone: "${var.node_tz}"
-
-    # Final message on console
-    final_message: "${var.node_name}${count.index} is ready! SSH: ssh root@<IP>"
-  EOF
+  # need to directly pass the values as we have a count so no variable xyz
+  user_data = templatefile(
+    "${path.module}/templates/user_data.tftpl", {
+      user_name:   var.user_name, 
+      user_groups: var.user_groups,
+      user_sudo:   var.user_sudo,
+      user_key:    var.user_key,
+      timezone:    var.timezone,
+      hostname:    var.node_domain == "" ? "${var.node_name}${count.index}" : "${var.node_name}${count.index}.${var.node_domain}"
+  })
 
   # Meta-data: Instance identification
-  meta_data = <<-EOF
-    instance-id: "${var.node_name}${count.index}"
-    local-hostname: "${var.node_name}${count.index}"
-  EOF
+  meta_data = templatefile(
+    "${path.module}/templates/meta_data.tftpl", {
+      hostname: var.node_domain == "" ? "${var.node_name}${count.index}" : "${var.node_name}${count.index}.${var.node_domain}"
+  })
 
   # Network config: Use DHCP (default behavior)
   network_config = <<-EOF

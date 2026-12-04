@@ -1,0 +1,19 @@
+  #cloud-configdsure cvan
+  users:     
+    # - default creates cloud-user?
+    - name: ${user_name}
+      groups: [${user_groups}]
+      # places a specific rule in the sudoers.d dir so do not need to be in wheel, wheel prompts for passwd
+      sudo: "${user_sudo}" 
+      ssh_authorized_keys: 
+        ${user_key}
+    
+  # Install and enable SSH server
+  packages:
+    - openssh-server
+
+  # Set timezone
+  timezone: "${timezone}"
+
+  # Final message on console
+  final_message: "${nhostname} is ready! SSH: ssh root@<IP>"

@@ -2,9 +2,10 @@ module "terraform-libvirt-rh" {
 
     source = "./modules/terraform-libvirt-vm"
 
-    node_name  = "rhel"
-    node_count = 3
-    base_image = "file:///media/iso/rhel10.qcow2"
+    node_name   = "node"
+    node_count  = 5
+    node_domain = "rhel.example.com"
+    base_image  = "file:///media/iso/rhel10.qcow2"
 
 }
 
