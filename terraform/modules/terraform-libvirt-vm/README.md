@@ -8,7 +8,7 @@ Moved to generated terraform code to this module to simply create ${node_count} 
 ``` tf
 module "terraform-libvirt-rhel" {
     
-    source = "./modules/terraform-libvirt-vm"
+    source     = "./modules/terraform-libvirt-vm"
     node_name  = "node"
     node_count = 3
     base_image = "file:///media/iso/rhel10.qcow2"
@@ -22,10 +22,11 @@ creates node0, node1, node2 based on the RedHat 10 image at /media/iso/rhel10.qc
 ``` tf
 module "terraform-libvirt-ubuntu" {
 
-  source = "./modules/terraform-libvirt-vm"
+  source     = "./modules/terraform-libvirt-vm"
   node_name  = "ubuntu"
   node_count = 3
   base_image = "https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img"
+  
   node_vol_disk_size = 5368709120
 
 }
