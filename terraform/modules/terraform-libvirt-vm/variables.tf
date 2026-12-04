@@ -1,9 +1,6 @@
 variable "base_image" {
   type = string
 }
-variable "base_image_name" {
-  default = "rhel"
-}
 variable "base_image_pool" {
   default = "default"
 }
